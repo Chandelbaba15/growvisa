@@ -70,15 +70,21 @@ const Footer: React.FC = () => (
       </p>
       <div className="flex justify-left md:mt-0 mt-6">
         {socialMedia.map((social, index) => (
-          <Image
-            src={social.icon}
+          <a
+            href={social.link}
             key={social.id}
-            alt={social.id}
-            className={`w-[21px] h-[21px] object-contain cursor-pointer ${index !== socialMedia.length - 1 ? "mr-6" : "mr-0"
-              }`}
-          />
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src={social.icon}
+              alt={social.id}
+              className={`w-[21px] h-[21px] object-contain cursor-pointer ${index !== socialMedia.length - 1 ? "mr-6" : "mr-0"}`}
+            />
+          </a>
         ))}
       </div>
+
     </div>
   </section>
 );

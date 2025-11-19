@@ -10,7 +10,7 @@ const Hero: React.FC = () => {
     "GrowVisa IT Solutions",
     "Global Job Placement",
     "Career Consulting",
-    "Your Gateway to the U.S.",
+    "Your Gateway to a Successful Tech Career.",
   ];
 
   const [currentText, setCurrentText] = useState(0);
