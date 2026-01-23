@@ -5,6 +5,8 @@ import Image from "next/image";
 import { FiMail, FiPhone } from "react-icons/fi";
 
 
+import Link from "next/link";
+
 const Footer: React.FC = () => (
   <section className={`${styles.flexCenter} ${styles.paddingY} flex-col`}>
     <div className={`${styles.flexCenter} md:flex-row flex-col mb-8 w-full`}>
@@ -42,7 +44,7 @@ const Footer: React.FC = () => (
         {footerLinks.map((footerLink) => (
           <div
             key={footerLink.id}
-            className="flex flex-col ss:my-0 my-4 mix-w-[150px"
+            className="flex flex-col ss:my-0 my-4 min-w-[150px]"
           >
             <h4
               className={`font-poppins font-medium text-[18px] leading-[27px] text-white`}
@@ -56,7 +58,9 @@ const Footer: React.FC = () => (
                   className={`font-poppins font-normal text-[16px] leading-[24px] text-dimWhite hover:text-secondary cursor-pointer ${index !== footerLink.links.length - 1 ? "mb-4" : "mb-0"
                     }`}
                 >
-                  {link.name}
+                  <Link href={link.link}>
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>

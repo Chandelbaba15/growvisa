@@ -21,6 +21,10 @@ export const navLinks = [
         id: "aboutus",
         title: "About us",
     },
+    {
+        id: "contact",
+        title: "Contact Us",
+    },
 
 ];
 
@@ -99,73 +103,118 @@ export const stats = [
     },
 ];
 
+export const megaMenuCategories = {
+    services: [
+        {
+            category: "SUPPORTING PARTNER SERVICES",
+            items: [
+                { title: "30+ Resume and CV Templates", href: "/services/supporting-partner-services/resume-cv-templates" },
+                { title: "Cover Letter Examples", href: "/services/supporting-partner-services/cover-letter-examples" },
+                { title: "Sample Resumes", href: "/services/supporting-partner-services/sample-resumes" },
+                { title: "LinkedIn Resume Builder", href: "/services/supporting-partner-services/linkedin-resume-builder" },
+                { title: "Resume/CV Builder", href: "/services/supporting-partner-services/resume-cv-builder" },
+                { title: "International CV & Resume", href: "/services/supporting-partner-services/international-cv-resume" },
+            ]
+        },
+        {
+            category: "STAFFING & RECRUITMENT SERVICES",
+            items: [
+                { title: "USA IT Staffing", href: "/services/staffing-recruitment-services/usa-it-staffing" },
+                { title: "Canada IT Staffing", href: "/services/staffing-recruitment-services/canada-it-staffing" },
+                { title: "Talent Acquisition", href: "/services/staffing-recruitment-services/talent-acquisition" },
+            ]
+        },
+        {
+            category: "SOFTWARE DEVELOPMENT SERVICES",
+            items: [
+                { title: "Website Development", href: "/services/software-development-services/website-dev" },
+                { title: "Mobile Applications Development", href: "/services/software-development-services/mobile-dev" },
+                { title: "Customized Platforms", href: "/services/software-development-services/custom-platforms" },
+            ]
+        },
+        {
+            category: "QA SERVICES",
+            items: [
+                { title: "Manual Testing Services", href: "/services/qa-services/manual-testing" },
+                { title: "Automation Testing Services", href: "/services/qa-services/automation-testing" },
+                { title: "API Testing Services", href: "/services/qa-services/api-testing" },
+                { title: "Mobile Application Testing Services", href: "/services/qa-services/mobile-testing" },
+                { title: "Performance and Load Testing Services", href: "/services/qa-services/performance-testing" },
+            ]
+        },
+        {
+            category: "CLOUD SERVICES",
+            items: [
+                { title: "DevOps Services", href: "/services/cloud-services/devops" },
+                { title: "On-Demand Cloud Services", href: "/services/cloud-services/on-demand-cloud" },
+            ]
+        },
+    ],
+    Whatweexcelin: [
+        {
+            category: "WHAT WE EXCEL IN",
+            items: [
+                { title: "Career Adviser", href: "/what-we-excel-in/career-adviser" },
+                { title: "Professional Resume Creation", href: "/what-we-excel-in/professional-resume-creation" },
+                { title: "Profile Marketing", href: "/what-we-excel-in/profile-marketing" },
+                { title: "Technical Training", href: "/what-we-excel-in/technical-training" },
+                { title: "Bootcamps", href: "/what-we-excel-in/bootcamps" },
+                { title: "Software Development Services", href: "/what-we-excel-in/software-development-services" },
+            ]
+        },
+    ],
+    referalprogram: [
+        {
+            category: "REFERRAL PROGRAM",
+            items: [
+                { title: "Referral Page", href: "/referral-program" },
+            ]
+        },
+    ],
+};
+
 export const footerLinks = [
     {
         id: "footerLinks-1",
-        title: "Useful Links",
+        title: "Company",
         links: [
-            {
-                name: "Content",
-                link: "https://www.hoobank.com/content/",
-            },
-            {
-                name: "How it Works",
-                link: "https://www.hoobank.com/how-it-works/",
-            },
-            {
-                name: "Create",
-                link: "https://www.hoobank.com/create/",
-            },
-            {
-                name: "Explore",
-                link: "https://www.hoobank.com/explore/",
-            },
-            {
-                name: "Terms & Services",
-                link: "https://www.hoobank.com/terms-and-services/",
-            },
+            { name: "Home", link: "/" },
+            { name: "About Us", link: "/about-us" },
+            { name: "Referral Program", link: "/referral-program" },
+            { name: "Contact Us", link: "/contact-us" },
         ],
     },
-    // {
-    //     id: "footerLinks-2",
-    //     title: "Community",
-    //     links: [
-    //         {
-    //             name: "Help Center",
-    //             link: "https://www.hoobank.com/help-center/",
-    //         },
-    //         {
-    //             name: "Partners",
-    //             link: "https://www.hoobank.com/partners/",
-    //         },
-    //         {
-    //             name: "Suggestions",
-    //             link: "https://www.hoobank.com/suggestions/",
-    //         },
-    //         {
-    //             name: "Blog",
-    //             link: "https://www.hoobank.com/blog/",
-    //         },
-    //         {
-    //             name: "Newsletters",
-    //             link: "https://www.hoobank.com/newsletters/",
-    //         },
-    //     ],
-    // },
-    // {
-    //     id: "footerLinks-3",
-    //     title: "Partner",
-    //     links: [
-    //         {
-    //             name: "Our Partner",
-    //             link: "https://www.hoobank.com/our-partner/",
-    //         },
-    //         {
-    //             name: "Become a Partner",
-    //             link: "https://www.hoobank.com/become-a-partner/",
-    //         },
-    //     ],
-    // },
+    {
+        id: "footerLinks-2",
+        title: "Services",
+        links: [
+            { name: "USA IT Staffing", link: "/services/staffing-recruitment-services/usa-it-staffing" },
+            { name: "Website Development", link: "/services/software-development-services/website-dev" },
+            { name: "Mobile Applications", link: "/services/software-development-services/mobile-dev" },
+            { name: "DevOps Services", link: "/services/cloud-services/devops" },
+            { name: "Automation Testing", link: "/services/qa-services/automation-testing" },
+        ],
+    },
+    {
+        id: "footerLinks-3",
+        title: "Expertise",
+        links: [
+            { name: "Career Adviser", link: "/what-we-excel-in/career-adviser" },
+            { name: "Profile Marketing", link: "/what-we-excel-in/profile-marketing" },
+            { name: "Technical Training", link: "/what-we-excel-in/technical-training" },
+            { name: "Bootcamps", link: "/what-we-excel-in/bootcamps" },
+        ],
+    },
+    {
+        id: "footerLinks-4",
+        title: "Resources",
+        links: [
+            { name: "Resume Templates", link: "/services/supporting-partner-services/resume-cv-templates" },
+            { name: "Resume Builder", link: "/services/supporting-partner-services/resume-cv-builder" },
+            { name: "Cover Letters", link: "/services/supporting-partner-services/cover-letter-examples" },
+            { name: "Sample Resumes", link: "/services/supporting-partner-services/sample-resumes" },
+        ],
+    },
 ];
 
 export const socialMedia = [

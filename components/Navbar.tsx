@@ -1,76 +1,93 @@
 "use client"
 import { useState } from "react";
 import { close, menu } from "@/public/assets";
-import { navLinks } from "@/constants";
+import { navLinks, megaMenuCategories } from "@/constants";
 import Image from "next/image";
+import Link from "next/link";
 
 const Navbar: React.FC = () => {
   const [toggle, setToggle] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
+  const [mobileSubDropdown, setMobileSubDropdown] = useState<string | null>(null);
 
-  const dropdowns: Record<string, { title: string; href?: string }[]> = {
-    Whatweexcelin: [
-      { title: "Career Adviser", },
-      { title: "Professional Resume Creation", },
-      { title: "Profile Marketing", },
-      { title: "Technical Training", },
-      { title: "Bootcamps", },
-      { title: "Software Development Services", },
-    ],
-    services: [
-      { title: "Staffing & Recruitment Services", href: "#staffing" },
-      { title: "USA IT Staffing", href: "#usa-staffing" },
-      { title: "Canada IT Staffing", href: "#canada-staffing" },
-      { title: "Talent Acquisition", href: "#talent-acquisition" },
-      { title: "QA Services", href: "#qa-services" },
-      { title: "Manual Testing Services", href: "#manual-testing" },
-      { title: "AUTOMATION TESTING SERVICES", href: "#automation-testing" },
-      { title: "API TESTING SERVICES", href: "#api-testing" },
-      { title: "MOBILE APPLICATION TESTING SERVICES", href: "#mobile-testing" },
-      { title: "PERFORMANCE AND LOAD TESTING SERVICES", href: "#performance-testing" },
-      { title: "Software Development Services", href: "#software-dev" },
-      { title: "Website Development", href: "#website-dev" },
-      { title: "Mobile Applications Development", href: "#mobile-dev" },
-      { title: "CUSTOMIZED PLATFORMS", href: "#custom-platforms" },
-      { title: "Cloud services", href: "#cloud-services" },
-      { title: "DevOps Services", href: "#devops" },
-      { title: "On-demand cloud", href: "#on-demand-cloud" },
-    ],
-  };
+  // Mega Menu Categories imported from constants
+  type MegaMenuKey = keyof typeof megaMenuCategories;
+
 
   return (
     <nav className="w-full flex py-6 justify-between items-center navbar relative z-50">
-      <Image src="/assets/GrowVisaLogos.png" alt="GrowVisa" width={124} height={32} />
+      <Link href="/">
+        <Image src="/assets/GrowVisaLogos.png" alt="GrowVisa" width={124} height={32} />
+      </Link>
 
       {/* Desktop Menu */}
       <ul className="list-none sm:flex hidden justify-end items-center flex-1">
         {navLinks.map((nav, index) => (
           <li
             key={nav.id}
-            className={`relative font-poppins font-normal cursor-pointer text-[16px] text-white ${index === navLinks.length - 1 ? "mr-0" : "mr-10"}`}
+            className={`relative font-poppins font-normal cursor-pointer text-[16px] text-white hover:text-secondary transition-colors ${index === navLinks.length - 1 ? "mr-0" : "mr-10"}`}
             onMouseEnter={() => setHovered(nav.id)}
             onMouseLeave={() => setHovered(null)}
           >
-            <a href={`#${nav.id}`} className="flex items-center gap-1">
-              {nav.title}
-              {dropdowns[nav.id] && <span className="text-xs">&#9662;</span>}
-            </a>
-            {hovered === nav.id && dropdowns[nav.id] && (
-              <div className="absolute top-full left-0 mt-2 w-80 max-h-96 overflow-y-auto bg-gray-800 text-white text-sm rounded-lg shadow-lg z-50 animate-dropdown">
-                <div className="absolute -top-2 left-4 w-3 h-3 bg-gray-800 rotate-45"></div>
-                <div className="p-4 flex flex-col gap-2">
-                  {dropdowns[nav.id].map((item) => (
-                    <a
-                      key={item.title}
-                      href={item.href}
-                      className="hover:bg-gray-700 px-2 py-1 rounded transition-colors"
-                    >
-                      {item.title}
-                    </a>
-                  ))}
+            {nav.id === "home" ? (
+              <Link href="/" className="flex items-center gap-1 py-4">
+                {nav.title}
+              </Link>
+            ) : nav.id === "aboutus" ? (
+              <Link href="/about-us" className="flex items-center gap-1 py-4">
+                {nav.title}
+              </Link>
+            ) : (
+              <span className="flex items-center gap-1 py-4">
+                {nav.title}
+                {megaMenuCategories[nav.id as MegaMenuKey] && (
+                  <span className={`text-xs transition-transform duration-200 inline-block ${hovered === nav.id ? 'rotate-180' : ''}`}>▼</span>
+                )}
+              </span>
+            )}
+
+            {/* Mega Menu Dropdown - With invisible bridge for hover */}
+            {hovered === nav.id && megaMenuCategories[nav.id as MegaMenuKey] && (
+              <>
+                {/* Invisible bridge to connect nav item to dropdown */}
+                <div className="absolute top-full left-0 w-full h-4 bg-transparent"></div>
+
+                <div
+                  className={`absolute top-[calc(100%+16px)] bg-primary rounded-[10px] shadow-2xl z-[100] animate-dropdown border border-dimBlue
+                    ${nav.id === 'services'
+                      ? 'right-[-400px] w-[1000px]'
+                      : 'left-0 min-w-[280px]'}
+                  `}
+                >
+                  {/* Cyan top border accent */}
+                  <div className="h-[2px] bg-gradient-to-r from-transparent via-secondary to-transparent"></div>
+
+                  <div className={`p-6 ${nav.id === 'services' ? 'grid grid-cols-5 gap-5' : ''}`}>
+                    {megaMenuCategories[nav.id as MegaMenuKey].map((section, sectionIdx) => (
+                      <div key={sectionIdx} className="space-y-2">
+                        {/* Category Header */}
+                        <h3 className="text-secondary text-[11px] font-bold tracking-wider uppercase pb-2 mb-2 border-b border-secondary/20">
+                          {section.category}
+                        </h3>
+                        {/* Items */}
+                        <ul className="space-y-0">
+                          {section.items.map((item, itemIdx) => (
+                            <li key={itemIdx}>
+                              <Link
+                                href={item.href}
+                                className="block py-[6px] text-dimWhite text-[13px] hover:text-secondary transition-colors duration-150"
+                              >
+                                {item.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </>
             )}
           </li>
         ))}
@@ -81,7 +98,7 @@ const Navbar: React.FC = () => {
         <Image
           src={toggle ? close : menu}
           alt="menu"
-          className="object-contain"
+          className="object-contain cursor-pointer"
           width={28}
           height={28}
           onClick={() => setToggle((prev) => !prev)}
@@ -93,45 +110,76 @@ const Navbar: React.FC = () => {
         <div className="fixed inset-0 bg-black bg-opacity-70 z-40 sm:hidden" onClick={() => setToggle(false)}></div>
       )}
       <div
-        className={`${toggle ? "flex" : "hidden"} fixed top-0 right-0 w-3/4 h-full p-6 bg-black-gradient z-50 sm:hidden flex-col`}
+        className={`${toggle ? "flex" : "hidden"} fixed top-0 right-0 w-[80%] max-w-[300px] h-full p-6 bg-primary z-50 sm:hidden flex-col overflow-y-auto border-l border-dimBlue`}
       >
-        <div className="flex justify-end mb-6">
+        <div className="flex justify-between items-center mb-6">
+          <Link href="/" onClick={() => setToggle(false)}>
+            <Image src="/assets/GrowVisaLogos.png" alt="GrowVisa" width={100} height={26} />
+          </Link>
           <Image
             src={close}
             alt="close"
-            className="object-contain"
+            className="object-contain cursor-pointer"
             width={28}
             height={28}
             onClick={() => setToggle(false)}
           />
         </div>
+
         <ul className="list-none flex flex-col justify-start items-start flex-1 w-full">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
-              className="font-poppins font-normal cursor-pointer text-[16px] text-white mb-4 w-full"
+              className="font-poppins font-normal cursor-pointer text-[16px] text-white mb-3 w-full border-b border-dimBlue pb-3"
             >
-              <div
-                className="flex justify-between items-center w-full"
-                onClick={() => setMobileDropdown(mobileDropdown === nav.id ? null : nav.id)}
-              >
-                <a href={`#${nav.id}`} className="flex items-center gap-1">
+              {nav.id === "home" ? (
+                <Link href="/" className="block" onClick={() => setToggle(false)}>
                   {nav.title}
-                  {dropdowns[nav.id] && <span className="text-xs">&#9662;</span>}
-                </a>
-              </div>
-              {mobileDropdown === nav.id && dropdowns[nav.id] && (
-                <div className="ml-4 mt-2 flex flex-col gap-2 max-h-60 overflow-y-auto">
-                  {dropdowns[nav.id].map((item) => (
-                    <a
-                      key={item.title}
-                      href={item.href}
-                      className="text-gray-300 hover:text-white text-sm block"
-                    >
-                      {item.title}
-                    </a>
-                  ))}
-                </div>
+                </Link>
+              ) : nav.id === "aboutus" ? (
+                <Link href="/about-us" className="block" onClick={() => setToggle(false)}>
+                  {nav.title}
+                </Link>
+              ) : megaMenuCategories[nav.id as MegaMenuKey] ? (
+                <>
+                  <div
+                    className="flex justify-between items-center w-full"
+                    onClick={() => setMobileDropdown(mobileDropdown === nav.id ? null : nav.id)}
+                  >
+                    <span>{nav.title}</span>
+                    <span className={`text-xs text-secondary transition-transform duration-200 ${mobileDropdown === nav.id ? 'rotate-180' : ''}`}>▼</span>
+                  </div>
+
+                  {mobileDropdown === nav.id && (
+                    <div className="mt-4 space-y-4">
+                      {megaMenuCategories[nav.id as MegaMenuKey].map((section, sectionIdx) => (
+                        <div key={sectionIdx} className="bg-black-gradient rounded-[12px] p-4 border border-gray-800">
+                          {/* Category Header - Always visible */}
+                          <h4 className="text-secondary text-[11px] font-bold uppercase mb-3 pb-2 border-b border-secondary/20 tracking-wider">
+                            {section.category}
+                          </h4>
+
+                          {/* All Items - Always visible under category */}
+                          <div className="space-y-1">
+                            {section.items.map((item, itemIdx) => (
+                              <Link
+                                key={itemIdx}
+                                href={item.href}
+                                className="flex items-center gap-2 text-dimWhite text-[14px] hover:text-secondary py-2 px-2 rounded-lg hover:bg-white/5 transition-all duration-200"
+                                onClick={() => setToggle(false)}
+                              >
+                                <span className="w-1 h-1 bg-secondary/50 rounded-full"></span>
+                                {item.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <span>{nav.title}</span>
               )}
             </li>
           ))}
@@ -142,11 +190,7 @@ const Navbar: React.FC = () => {
         @keyframes dropdown {
           0% {
             opacity: 0;
-            transform: translateY(-10px);
-          }
-          50% {
-            opacity: 0.5;
-            transform: translateY(-5px);
+            transform: translateY(-8px);
           }
           100% {
             opacity: 1;
@@ -154,7 +198,7 @@ const Navbar: React.FC = () => {
           }
         }
         .animate-dropdown {
-          animation: dropdown 0.25s ease-in-out forwards;
+          animation: dropdown 0.15s ease-out forwards;
         }
       `}</style>
     </nav>
