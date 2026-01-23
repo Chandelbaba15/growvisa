@@ -1,7 +1,7 @@
 "use client"
 import { useParams } from 'next/navigation'
 import styles from "@/styles/style";
-import { Navbar, Footer } from "@/components"
+import { Navbar, Footer, TopBar } from "@/components"
 import { servicesDetails } from "@/constants/servicesDetails";
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,6 +22,7 @@ const StaffingRecruitmentServicePage = () => {
     if (!service) {
         return (
             <div className="bg-primary w-full overflow-hidden min-h-screen text-white flex flex-col">
+                <TopBar />
                 <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                     <div className={`${styles.boxWidth}`}>
                         <Navbar />
@@ -46,6 +47,7 @@ const StaffingRecruitmentServicePage = () => {
 
     return (
         <div className="bg-primary w-full overflow-hidden min-h-screen flex flex-col">
+            <TopBar />
             <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
                     <Navbar />
@@ -153,7 +155,7 @@ const StaffingRecruitmentServicePage = () => {
                                 </div>
                                 <div className={`${styles.flexCenter} sm:ml-10 ml-0 sm:mt-0 mt-10`}>
                                     <a
-                                        href="#contact"
+                                        href="/contact-us"
                                         className="py-4 px-8 bg-blue-gradient font-poppins font-medium text-[18px] text-primary outline-none rounded-[10px] hover:brightness-110 hover:scale-105 transition-all duration-300"
                                     >
                                         Get Started

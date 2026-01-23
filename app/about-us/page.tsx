@@ -1,6 +1,6 @@
 "use client"
 import styles from "@/styles/style";
-import { Navbar, Footer } from "@/components"
+import { Navbar, Footer, TopBar } from "@/components"
 import Image from 'next/image';
 import { star, shield, send } from "@/public/assets";
 import Link from 'next/link';
@@ -64,6 +64,8 @@ const AboutUsPage = () => {
 
     return (
         <div className="bg-primary w-full overflow-hidden min-h-screen flex flex-col">
+            {/* Top Bar with Email and LinkedIn */}
+            <TopBar />
             <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
                     <Navbar />

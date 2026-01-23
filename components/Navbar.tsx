@@ -38,6 +38,10 @@ const Navbar: React.FC = () => {
               <Link href="/about-us" className="flex items-center gap-1 py-4">
                 {nav.title}
               </Link>
+            ) : nav.id === "contact" ? (
+              <Link href="/contact-us" className="flex items-center gap-1 py-4">
+                {nav.title}
+              </Link>
             ) : (
               <span className="flex items-center gap-1 py-4">
                 {nav.title}
@@ -138,6 +142,10 @@ const Navbar: React.FC = () => {
                 </Link>
               ) : nav.id === "aboutus" ? (
                 <Link href="/about-us" className="block" onClick={() => setToggle(false)}>
+                  {nav.title}
+                </Link>
+              ) : nav.id === "contact" ? (
+                <Link href="/contact-us" className="block" onClick={() => setToggle(false)}>
                   {nav.title}
                 </Link>
               ) : megaMenuCategories[nav.id as MegaMenuKey] ? (

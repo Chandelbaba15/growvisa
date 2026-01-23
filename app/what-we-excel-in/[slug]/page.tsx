@@ -1,7 +1,7 @@
 "use client"
 import { useParams } from 'next/navigation'
 import styles, { layout } from "@/styles/style";
-import { Navbar, Footer } from "@/components"
+import { Navbar, Footer, TopBar } from "@/components"
 import { servicesDetails } from "@/constants/servicesDetails";
 import Image from 'next/image';
 import { star, shield, send } from "@/public/assets";
@@ -14,6 +14,7 @@ const ServicePage = () => {
     if (!service) {
         return (
             <div className="bg-primary w-full overflow-hidden min-h-screen text-white flex flex-col">
+                <TopBar />
                 <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                     <div className={`${styles.boxWidth}`}>
                         <Navbar />
@@ -38,6 +39,7 @@ const ServicePage = () => {
 
     return (
         <div className="bg-primary w-full overflow-hidden min-h-screen flex flex-col">
+            <TopBar />
             <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
                     <Navbar />
@@ -88,7 +90,7 @@ const ServicePage = () => {
                             </p>
                         </div>
                         <div className={`${styles.flexCenter} sm:ml-10 ml-0 sm:mt-0 mt-10`}>
-                            <a href="#contact" className={`py-4 px-6 bg-blue-gradient font-poppins font-medium text-[18px] text-primary outline-none rounded-[10px] hover:brightness-110 transition-all`}>
+                            <a href="/contact-us" className={`py-4 px-6 bg-blue-gradient font-poppins font-medium text-[18px] text-primary outline-none rounded-[10px] hover:brightness-110 transition-all`}>
                                 Get Started
                             </a>
                         </div>

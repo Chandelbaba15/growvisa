@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import styles, { layout } from "@/styles/style";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Navbar, Footer, TopBar } from "@/components";
 import { FiMail, FiPhone, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 
 const ContactUs = () => {
@@ -138,6 +137,8 @@ const ContactUs = () => {
 
     return (
         <div className="bg-primary w-full overflow-hidden">
+            {/* Top Bar with Email and LinkedIn */}
+            <TopBar />
             <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
                     <Navbar />

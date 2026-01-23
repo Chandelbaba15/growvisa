@@ -1,6 +1,6 @@
 "use client"
 import styles from "@/styles/style";
-import { Navbar, Footer } from "@/components"
+import { Navbar, Footer, TopBar } from "@/components"
 import Image from 'next/image';
 import { star, shield, send } from "@/public/assets";
 
@@ -30,6 +30,8 @@ const ReferralProgramPage = () => {
 
     return (
         <div className="bg-primary w-full overflow-hidden min-h-screen flex flex-col">
+            {/* Top Bar with Email and LinkedIn */}
+            <TopBar />
             <div className={`${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
                     <Navbar />
@@ -110,7 +112,7 @@ const ReferralProgramPage = () => {
                         <div className="bg-gradient-to-r from-secondary/10 via-primary to-secondary/10 rounded-[24px] p-8 md:p-12 border border-secondary/20">
                             <div className="grid md:grid-cols-3 gap-8 text-center">
                                 <div className="space-y-2">
-                                    <div className="text-[48px] font-bold text-gradient">$500+</div>
+                                    <div className="text-[48px] font-bold text-gradient">$200</div>
                                     <p className="text-dimWhite text-[14px]">Average Reward Per Referral</p>
                                 </div>
                                 <div className="space-y-2">

@@ -1,10 +1,12 @@
 "use client"
 import styles from "@/styles/style";
-import { Navbar, Hero, Stats, Business, Billing, CardDeal, Testimonials, Clients, CTA, Footer } from "@/components"
+import { Navbar, Hero, Stats, Business, Billing, CardDeal, Testimonials, Clients, CTA, Footer, TopBar } from "@/components"
 const Home: React.FC = () => {
   return (
     <>
       <div className="bg-primary w-full overflow-hidden">
+        {/* Top Bar with Email and LinkedIn */}
+        <TopBar />
         <div className={`${styles.paddingX} ${styles.flexCenter}`}>
           <div className={`${styles.boxWidth}`}>
             <Navbar />
