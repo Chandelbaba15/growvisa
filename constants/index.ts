@@ -1,4 +1,4 @@
-import { people01, people02, people03, facebook, instagram, linkedin, twitter, airbnb, binance, coinbase, dropbox, send, shield, star } from "@/public/assets";
+import { people01, people02, people03, facebook, instagram, linkedin, twitter, airbnb, binance, coinbase, dropbox, send, shield, star, verified } from "@/public/assets";
 
 export const navLinks = [
     {
@@ -53,7 +53,7 @@ export const features = [
     },
     {
         id: "feature-4",
-        icon: people03,
+        icon: verified,
         title: "Quality Assurance",
         content:
             "Get your most elevated quality product from our quality assurance services, ensuring your product is tested, reliable, and market-ready.",
