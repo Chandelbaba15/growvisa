@@ -28,7 +28,7 @@ const TopBar: React.FC = () => {
                             className="flex items-center gap-2 text-dimWhite hover:text-secondary transition-colors duration-200 group"
                         >
                             <FiPhone className="text-secondary text-[14px] group-hover:scale-110 transition-transform" />
-                            <span className="font-poppins text-[12px] sm:text-[13px] hidden xs:inline">
+                            <span className="font-poppins text-[12px] sm:text-[13px] inline">
                                 +1 210-940-9370
                             </span>
                         </a>
